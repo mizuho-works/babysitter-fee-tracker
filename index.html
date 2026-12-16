@@ -337,6 +337,8 @@
     box-shadow:0 4px 14px rgba(0,0,0,0.12);
   }
   .cal-actionbar-header{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .cal-action-section + .cal-action-section{border-top:1px solid var(--line);padding-top:8px;}
+  .cal-action-title{margin:0 0 5px;color:var(--ink);font-size:0.78rem;font-weight:700;}
   .cal-action-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
   .cal-actionbar button{min-width:0;min-height:44px;padding:8px 6px;font-size:0.85rem;}
   .cal-actionbar .sel-count{font-size:0.85rem;color:var(--sub);}
@@ -521,15 +523,21 @@
         <span class="sel-count" aria-live="polite">選択中 <b id="selCount">0</b>日</span>
         <button class="cal-clear-btn" id="calClearSelBtn" disabled>選択解除</button>
       </div>
-      <div class="cal-action-group" role="group" aria-label="予定を登録">
-        <button id="calRegisterBtn">ファミサポ登録</button>
-        <button id="calFatherBtn">父の休み登録</button>
-        <button id="calDaikiBtn">大樹休み登録</button>
+      <div class="cal-action-section" role="group" aria-labelledby="calRegisterTitle">
+        <h3 class="cal-action-title" id="calRegisterTitle">新しく登録</h3>
+        <div class="cal-action-group">
+          <button id="calRegisterBtn">ファミサポ</button>
+          <button id="calFatherBtn">父の休み</button>
+          <button id="calDaikiBtn">大樹休み</button>
+        </div>
       </div>
-      <div class="cal-action-group" role="group" aria-label="選択した日付の操作">
-        <button id="calMessageBtn">メッセージ作成</button>
-        <button id="calConfirmBtn">確定</button>
-        <button class="cal-delete-btn" id="calDeleteBtn">削除</button>
+      <div class="cal-action-section" role="group" aria-labelledby="calManageTitle">
+        <h3 class="cal-action-title" id="calManageTitle">予定の操作</h3>
+        <div class="cal-action-group">
+          <button id="calMessageBtn">メッセージ作成</button>
+          <button id="calConfirmBtn">予定を確定</button>
+          <button class="cal-delete-btn" id="calDeleteBtn">予定を削除</button>
+        </div>
       </div>
     </div>
     <div class="cal-reset-row">
