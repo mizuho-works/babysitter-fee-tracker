@@ -327,10 +327,8 @@
     position:sticky;
     bottom:10px;
     z-index:5;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
+    display:grid;
+    gap:8px;
     margin-top:14px;
     padding:10px 12px;
     background:var(--card);
@@ -338,9 +336,18 @@
     border-radius:12px;
     box-shadow:0 4px 14px rgba(0,0,0,0.12);
   }
-  .cal-actionbar button{padding:8px 11px;font-size:0.85rem;}
-  .cal-actionbar .sel-count{font-size:0.85rem;color:var(--sub);flex:1;min-width:70px;white-space:nowrap;}
+  .cal-actionbar-header{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .cal-action-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .cal-actionbar button{min-width:0;min-height:44px;padding:8px 6px;font-size:0.85rem;}
+  .cal-actionbar .sel-count{font-size:0.85rem;color:var(--sub);}
   .cal-actionbar .sel-count b{color:var(--ink);font-size:1rem;}
+  .cal-actionbar .cal-clear-btn{padding:4px 8px;color:var(--sub);background:transparent;}
+  .cal-actionbar button:disabled{cursor:default;opacity:0.5;}
+  .cal-register{background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);}
+  .cal-register-father{background:var(--father-soft);border-color:var(--father);}
+  .cal-register-daiki{background:var(--daiki-soft);border-color:var(--daiki);}
+  .cal-reset-row{display:flex;justify-content:flex-end;margin-top:8px;}
+  .cal-reset-row button{background:transparent;color:var(--sub);font-size:0.8rem;text-decoration:underline;}
   .cal-setup{margin-top:14px;font-size:0.82rem;color:var(--sub);}
   .cal-setup summary{cursor:pointer;font-weight:600;color:var(--ink);}
   .cal-setup ol{padding-left:1.3em;margin:8px 0;}
@@ -410,9 +417,8 @@
     .grand-total .gt-amt{font-size:1.4rem;}
     .assignment-select{max-width:100px;font-size:0.72rem;}
     .cal-actionbar{padding:8px 10px;gap:6px;bottom:6px;}
-    .cal-actionbar .sel-count{display:none;}
-    .cal-actionbar button{flex:1 1 calc(33.333% - 6px);min-width:0;padding:9px 4px;font-size:0.76rem;white-space:nowrap;}
-    .cal-actionbar .clr-count{display:inline;}
+    .cal-action-group{gap:6px;}
+    .cal-actionbar button{padding:8px 4px;font-size:0.76rem;}
   }
   .preview-modal{
     position:fixed;
@@ -498,7 +504,7 @@
   <div class="card">
     <h2><span class="step-badge">3</span>カレンダー表示</h2>
     <div class="hint-box">
-      基本は来月のカレンダーを表示します。④結果一覧と⑤合計も同じ月に切り替わります。◀ ▶ や月のプルダウンで別の月にも切り替えられます(他の月で選んだ日付も残ります)。日付のマスをクリックして選択し(✓が付きます)、下のボタンで「メッセージ作成」「予定登録」「大樹休み登録」「確定」「削除」ができます。まだ予定がない日も選べます。土曜は青、日曜・祝日は赤で表示されます。
+      日付を選ぶと✓が付きます。複数の日付をまとめて登録できます。月を切り替えても選択は残り、④結果一覧と⑤合計は表示中の月に切り替わります。土曜は青、日曜・祝日は赤で表示されます。
     </div>
     <div class="cal-nav">
       <button class="btn-ghost" id="calPrevBtn" aria-label="前の月">◀</button>
@@ -508,16 +514,23 @@
     </div>
     <div id="calendarContainer"></div>
     <div class="cal-actionbar">
-      <span class="sel-count">選択中: <b id="selCount">0</b>日</span>
-      <button class="btn-primary" id="calMessageBtn" title="選択した日付で依頼メッセージを作る">メッセージ作成</button>
-      <button class="btn-primary" id="calRegisterBtn" title="選択した日付を予定として登録する">予定登録</button>
-      <button class="btn-primary" id="calDaikiBtn" title="選択した日付を大樹休みとして登録する">大樹休み登録</button>
-      <button class="btn-primary" id="calConfirmBtn" title="選択した日付の予定を確定にする">確定</button>
-      <button class="btn-danger-ghost" id="calDeleteBtn" title="選択した日付の予定を削除する">削除</button>
-      <button class="btn-ghost" id="calClearSelBtn" title="選択を解除する">クリア<span class="clr-count" id="clrCount"></span></button>
+      <div class="cal-actionbar-header">
+        <span class="sel-count" aria-live="polite">選択中 <b id="selCount">0</b>日</span>
+        <button class="cal-clear-btn" id="calClearSelBtn" disabled>選択解除</button>
+      </div>
+      <div class="cal-action-group" role="group" aria-label="予定を登録">
+        <button class="cal-register" id="calRegisterBtn">ファミサポ登録</button>
+        <button class="cal-register cal-register-father" id="calFatherBtn">父の休み登録</button>
+        <button class="cal-register cal-register-daiki" id="calDaikiBtn">大樹休み登録</button>
+      </div>
+      <div class="cal-action-group" role="group" aria-label="選択した日付の操作">
+        <button class="btn-ghost" id="calMessageBtn">メッセージ作成</button>
+        <button class="btn-ghost" id="calConfirmBtn">確定</button>
+        <button class="btn-danger-ghost" id="calDeleteBtn">削除</button>
+      </div>
     </div>
-    <div class="btn-row">
-      <button class="btn-ghost" id="calendarResetBtn">カレンダーをリセット</button>
+    <div class="cal-reset-row">
+      <button id="calendarResetBtn">カレンダーをリセット</button>
     </div>
   </div>
 
@@ -1173,10 +1186,8 @@ function renderCalendarNav(){
 }
 
 function updateSelectionCount(){
-  const el = document.getElementById("selCount");
-  if(el) el.textContent = selectedDates.size;
-  const clr = document.getElementById("clrCount");
-  if(clr) clr.textContent = selectedDates.size ? `(${selectedDates.size})` : "";
+  document.getElementById("selCount").textContent = selectedDates.size;
+  document.getElementById("calClearSelBtn").disabled = selectedDates.size === 0;
 }
 
 function renderCalendar(){
@@ -1539,7 +1550,8 @@ function registerSelectedDates(forcedAssignment){
     showAlert("カレンダーの日付をクリックして選択してから登録してください。");
     return;
   }
-  const isDaiki = forcedAssignment === "daiki";
+  const service = forcedAssignment ? assignmentContactLabel(forcedAssignment) : "ファミサポ";
+  const label = forcedAssignment === "father" ? "父の休み" : service;
   let added = 0, skipped = 0;
   [...selectedDates].forEach(k=>{
     if(entries.some(en=>dateKey(en) === k)){ skipped++; return; }
@@ -1548,12 +1560,12 @@ function registerSelectedDates(forcedAssignment){
     added++;
   });
   if(added === 0){
-    showAlert(`選択した日付はすべて登録済みです。${isDaiki ? "登録済みの日を大樹休みにするには、④結果一覧の「サービス」で「大樹休み」を選んでください。" : ""}`);
+    showAlert(`選択した日付はすべて登録済みです。${forcedAssignment ? `変更する場合は、④結果一覧の「サービス」で「${service}」を選んでください。` : ""}`);
     return;
   }
   saveAll();
   renderEntries();
-  showAlert(`${added}件を${isDaiki ? "大樹休み" : "予定"}として登録しました${skipped ? `(${skipped}件は登録済みのため対象外)` : ""}。`);
+  showAlert(`${added}件を${label}として登録しました。${skipped ? `登録済みの${skipped}件はそのままです。` : ""}`);
 }
 
 document.getElementById("buildCustomMessageBtn").addEventListener("click", buildMessageFromSelection);
@@ -1568,7 +1580,7 @@ function confirmSelectedDates(){
   }
   const targets = entriesOnSelectedDates();
   if(targets.length === 0){
-    showAlert("選択した日付に登録済みの予定がありません。先に「予定登録」してください。");
+    showAlert("選択した日付に登録済みの予定がありません。先に予定を登録してください。");
     return;
   }
   const toConfirm = targets.filter(en=>!en.confirmed);
@@ -1717,6 +1729,7 @@ document.getElementById("calMessageBtn").addEventListener("click", buildMessageF
 document.getElementById("calConfirmBtn").addEventListener("click", confirmSelectedDates);
 document.getElementById("calDeleteBtn").addEventListener("click", deleteSelectedDates);
 document.getElementById("calRegisterBtn").addEventListener("click", ()=> registerSelectedDates());
+document.getElementById("calFatherBtn").addEventListener("click", ()=> registerSelectedDates("father"));
 document.getElementById("calDaikiBtn").addEventListener("click", ()=> registerSelectedDates("daiki"));
 document.getElementById("calClearSelBtn").addEventListener("click", ()=>{
   selectedDates.clear();
