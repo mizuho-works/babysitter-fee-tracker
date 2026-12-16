@@ -343,9 +343,12 @@
   .cal-actionbar .sel-count b{color:var(--ink);font-size:1rem;}
   .cal-actionbar .cal-clear-btn{padding:4px 8px;color:var(--sub);background:transparent;}
   .cal-actionbar button:disabled{cursor:default;opacity:0.5;}
-  .cal-register{background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);}
-  .cal-register-father{background:var(--father-soft);border-color:var(--father);}
-  .cal-register-daiki{background:var(--daiki-soft);border-color:var(--daiki);}
+  .cal-action-group button{background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);}
+  .cal-action-group .cal-delete-btn{color:var(--danger);}
+  @media (hover:hover){
+    .cal-action-group button:hover{border-color:currentColor;}
+  }
+  .cal-action-group button:active{box-shadow:inset 0 0 0 1px currentColor;}
   .cal-reset-row{display:flex;justify-content:flex-end;margin-top:8px;}
   .cal-reset-row button{background:transparent;color:var(--sub);font-size:0.8rem;text-decoration:underline;}
   .cal-setup{margin-top:14px;font-size:0.82rem;color:var(--sub);}
@@ -519,14 +522,14 @@
         <button class="cal-clear-btn" id="calClearSelBtn" disabled>選択解除</button>
       </div>
       <div class="cal-action-group" role="group" aria-label="予定を登録">
-        <button class="cal-register" id="calRegisterBtn">ファミサポ登録</button>
-        <button class="cal-register cal-register-father" id="calFatherBtn">父の休み登録</button>
-        <button class="cal-register cal-register-daiki" id="calDaikiBtn">大樹休み登録</button>
+        <button id="calRegisterBtn">ファミサポ登録</button>
+        <button id="calFatherBtn">父の休み登録</button>
+        <button id="calDaikiBtn">大樹休み登録</button>
       </div>
       <div class="cal-action-group" role="group" aria-label="選択した日付の操作">
-        <button class="btn-ghost" id="calMessageBtn">メッセージ作成</button>
-        <button class="btn-ghost" id="calConfirmBtn">確定</button>
-        <button class="btn-danger-ghost" id="calDeleteBtn">削除</button>
+        <button id="calMessageBtn">メッセージ作成</button>
+        <button id="calConfirmBtn">確定</button>
+        <button class="cal-delete-btn" id="calDeleteBtn">削除</button>
       </div>
     </div>
     <div class="cal-reset-row">
